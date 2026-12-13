@@ -9,8 +9,8 @@
 ## 1. Muat image
 
 ```bash
-docker load -i v_binance-18.2.10.6.0.tar.gz
-docker image inspect v_binance:18.2.10.6.0 --format '{{.Id}}'
+docker load -i v_binance-18.2.10.7.0.tar.gz
+docker image inspect v_binance:18.2.10.7.0 --format '{{.Id}}'
 ```
 
 ## 2. Siapkan konfigurasi

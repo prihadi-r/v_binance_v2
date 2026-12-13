@@ -1,5 +1,18 @@
 # Changelog
 
+## 18.2.10.7.0 — 2025-12-13
+
+Perubahan lisensi dan dokumentasi; modul tidak berubah.
+
+- **Lisensi**: pemakaian pribadi gratis; modifikasi, karya turunan, distribusi
+  ulang, dan pemakaian komersial memerlukan izin tertulis dari pemilik.
+  Manifest modul memakai `Other proprietary`.
+- **USER_GUIDE.md** ditambahkan: struktur menu, arti tiap kolom dashboard,
+  syarat sinyal, backfill, Telegram, jadwal cron, dan troubleshooting.
+- **README**: bagian *Struktur menu* (pohon navigasi Binance) dan galeri enam
+  tangkapan layar.
+- Image `v_binance:18.2.10.7.0` (basis `odoo:18.0`, CPython 3.12.3).
+
 ## 18.2.10.6.0 — 2025-12-13
 
 Rilis pertama kanal v2: image Docker terkompilasi.

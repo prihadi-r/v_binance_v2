@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Buktikan image terkompilasi: tidak ada .py modul (kecuali manifest) dan tidak ada .pyc.
 set -euo pipefail
-IMAGE="${1:-v_binance:18.2.10.6.0}"
+IMAGE="${1:-v_binance:18.2.10.7.0}"
 echo "== memeriksa $IMAGE"
 out="$(docker run --rm --entrypoint bash "$IMAGE" -c \
   "find /mnt/extra-addons -name '*.py'; echo '---PYC'; find /mnt/extra-addons -name '*.pyc' | wc -l; echo '---SO'; find /mnt/extra-addons -name '*.so' | wc -l")"

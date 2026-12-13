@@ -1,6 +1,6 @@
-# Stack produksi v_binance 18.2.10.6.0 (image terkompilasi, tanpa sumber Python).
+# Stack produksi v_binance 18.2.10.7.0 (image terkompilasi, tanpa sumber Python).
 #
-#   docker load -i v_binance-18.2.10.6.0.tar.gz
+#   docker load -i v_binance-18.2.10.7.0.tar.gz
 #   cp .env.example .env && ./scripts/setup.sh && ./scripts/init.sh
 services:
   db:
@@ -19,7 +19,7 @@ services:
       retries: 10
 
   web:
-    image: v_binance:18.2.10.6.0
+    image: v_binance:18.2.10.7.0
     restart: unless-stopped
     depends_on:
       db:

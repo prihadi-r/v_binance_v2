@@ -10,29 +10,81 @@ dibaca Odoo sebagai data) dan **tidak ada `.pyc`**.
 ![Odoo](https://img.shields.io/badge/Odoo-18.2-714B67?style=for-the-badge&logo=odoo&logoColor=white)
 ![Python](https://img.shields.io/badge/CPython-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Release](https://img.shields.io/badge/Release-18.2.10.6.0-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-LGPL--3-blue?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-18.2.10.7.0-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Personal%20free%20%C2%B7%20Commercial%20%26%20changes%20need%20approval-orange?style=for-the-badge)
 
 ---
 
-## Rilis 18.2.10.6.0
+## Rilis 18.2.10.7.0
 
 | | |
 |---|---|
-| Image | `v_binance:18.2.10.6.0` (basis `odoo:18.0`) |
+| Image | `v_binance:18.2.10.7.0` (basis `odoo:18.0`) |
 | Modul | 19 ekstensi `.so`, 0 `.py` modul, 0 `.pyc` |
 | Arsitektur | `linux/amd64`, CPython 3.12.3 (Debian bookworm) |
-| Aset rilis | `v_binance-18.2.10.6.0.tar.gz` (image), `…-deploy.tar.gz` (compose + skrip), `SHA256SUMS` |
+| Lisensi | pemakaian pribadi gratis; modifikasi & komersial perlu izin |
+| Aset rilis | image (`…tar.gz`), bundel deploy (`…-deploy.tar.gz`), `SHA256SUMS` |
 
 Instalasi tiga langkah:
 
 ```bash
-docker load -i v_binance-18.2.10.6.0.tar.gz
-tar xzf v_binance-18.2.10.6.0-deploy.tar.gz
-cd v_binance-18.2.10.6.0 && cp .env.example .env && ./scripts/setup.sh && ./scripts/init.sh
+docker load -i v_binance-18.2.10.7.0.tar.gz
+tar xzf v_binance-18.2.10.7.0-deploy.tar.gz
+cd v_binance-18.2.10.7.0 && cp .env.example .env && ./scripts/setup.sh && ./scripts/init.sh
 ```
 
-Buka `http://localhost:8069`. Panduan lengkap: **[DEPLOYMENT.md](DEPLOYMENT.md)**.
+Buka `http://localhost:8069`. Panduan lengkap: **[DEPLOYMENT.md](DEPLOYMENT.md)** ·
+Panduan pemakaian: **[USER_GUIDE.md](USER_GUIDE.md)**
+
+---
+
+## Tangkapan layar
+
+| Dashboard (tren & peringkat) | Dashboard 15M |
+|---|---|
+| ![Dashboard](screenshots/dashboard.png) | ![Dashboard 15M](screenshots/dashboard-15m.png) |
+
+| Dashboard Sinyal Kuat | Peringkat Tren 7 Hari |
+|---|---|
+| ![Sinyal kuat](screenshots/sinyal-kuat.png) | ![Tren 7 hari](screenshots/tren-7-hari.png) |
+
+| Daftar sinyal per simbol | Konfigurasi timeframe |
+|---|---|
+| ![Sinyal](screenshots/sinyal.png) | ![Timeframe](screenshots/timeframe.png) |
+
+---
+
+## Struktur menu
+
+Setelah modul terpasang, menu **Binance** muncul di menu utama Odoo:
+
+```
+Binance
+├── Dashboard                     grafik tren, peringkat 50/50, MACD %, scan terakhir
+├── Dashboard Sinyal Kuat         5 uptrend + 5 downtrend (3 candle harian + konfirmasi 4H)
+├── Dashboard 15M                 5 bullish + 5 bearish dari candle 15M terakhir
+├── Sinyal                        daftar hasil scan (list / graph / pivot)
+├── Analisis
+│   ├── MACD % Top 5              lima koin dengan MACD % paling ekstrem (1D)
+│   ├── Tren 7 Hari — Naik        grafik peringkat kenaikan 7 hari
+│   ├── Tren 7 Hari — Turun       grafik peringkat penurunan 7 hari
+│   ├── Peringkat Tren 7 Hari     tabel 50 naik + 50 turun
+│   ├── Semua Sinyal Kuat         seluruh baris snapshot sinyal kuat
+│   ├── Semua Sinyal 15M          seluruh baris snapshot 15M
+│   └── Nilai MACD % per Simbol   pivot nilai indikator per koin
+├── Scan                          riwayat per candle + tombol Scan Ulang
+├── Simbol                        master koin, harga terakhir, perubahan 7 hari
+└── Konfigurasi                   (khusus grup Manager)
+    ├── Timeframe                 ambang per TF, Scan Sekarang, Backfill
+    ├── Backfill                  wizard isi data historis
+    └── Pengaturan Binance        mode sinyal, universe, 15M, tren, Telegram
+```
+
+Hak akses: grup **Binance / User** melihat semua dashboard dan daftar;
+**Binance / Manager** mendapat menu Konfigurasi.
+
+Penjelasan tiap kolom, arti ADX/DI/histogram, dan cara mengatasi sinyal yang
+tidak muncul ada di **[USER_GUIDE.md](USER_GUIDE.md)**.
 
 ---
 
@@ -51,12 +103,6 @@ Buka `http://localhost:8069`. Panduan lengkap: **[DEPLOYMENT.md](DEPLOYMENT.md)*
 Semua aturan dan angka indikator identik dengan versi Python: paritas diuji
 nilai per nilai (MACD, DMI/ADX, evaluasi sinyal, kalender candle).
 
-## Tangkapan layar
-
-| Dashboard 15M | Sinyal kuat |
-|---|---|
-| ![15M](screenshots/dashboard-15m.png) | ![Sinyal kuat](screenshots/sinyal-kuat.png) |
-
 ## Struktur repositori
 
 ```
@@ -72,6 +118,8 @@ nilai per nilai (MACD, DMI/ADX, evaluasi sinyal, kalender candle).
 │   ├── backup.sh             pg_dump + filestore ke ./backups
 │   └── upgrade.sh            backup, -u v_binance, restart
 ├── docs/CYTHON.md            catatan teknis artefak terkompilasi
+├── USER_GUIDE.md             panduan pemakaian (menu, kolom, troubleshooting)
+├── DEPLOYMENT.md             langkah instalasi, upgrade, backup
 └── screenshots/
 ```
 
@@ -86,5 +134,9 @@ make health        # container sehat, /web/health 200, modul 'installed'
 
 ## Lisensi
 
-Modul dilisensikan [GNU LGPL-3.0](LICENSE). Karena yang disebarkan adalah
-object code, kode sumber tersedia atas permintaan.
+**Pemakaian pribadi gratis.** Modifikasi, karya turunan, distribusi ulang, dan
+pemakaian komersial memerlukan izin tertulis dari pemilik. Rilis ini berupa
+object code; tidak ada kode sumber yang disertakan.
+
+Ketentuan lengkap: [LICENSE](LICENSE).
+EOF
