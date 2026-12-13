@@ -4,7 +4,7 @@ Panduan ini untuk **pemakai** aplikasi: cara membaca dashboard, mengatur ambang,
 dan mengatasi sinyal yang tidak muncul. Untuk memasang atau mengembangkan modul,
 lihat [`README.md`](README.md).
 
-> Versi dokumen: **18.2.10.7.0** · Odoo 18.2 · Bahasa Indonesia
+> Versi dokumen: **18.2.10.8.0** · Odoo 18.2 · Bahasa Indonesia
 >
 > Modul ini dipasang dari image Docker terkompilasi (tanpa kode sumber Python);
 > langkah pemasangan ada di [`DEPLOYMENT.md`](DEPLOYMENT.md). Setelah terpasang,
@@ -39,7 +39,7 @@ beberapa timeframe sekaligus?**
 
 | Yang Anda buka | Yang Anda dapat |
 |---|---|
-| **Dashboard 15M** | 5 koin bullish + 5 bearish dari candle 15 menit terakhir |
+| **Dashboard 15M** | 5 koin bullish + 5 bearish kuat (SAR 5M/15M/1H searah) dan 5+5 sinyal biasa |
 | **Dashboard Sinyal Kuat** | 5 uptrend + 5 downtrend dari 3 candle harian searah, dikonfirmasi 4H |
 | **Dashboard** | Tren 7 hari, peringkat 50 naik/turun, MACD top 5 |
 | **Analisis** | Daftar lengkap sinyal, peringkat, nilai indikator per simbol |
@@ -67,7 +67,7 @@ Minta administrator menambahkannya di **Settings ▸ Users & Companies ▸ Users
 Binance
 ├── Dashboard                    grafik tren, peringkat, MACD top 5, scan terakhir
 ├── Dashboard Sinyal Kuat        5 uptrend + 5 downtrend (1D + konfirmasi 4H)
-├── Dashboard 15M                5 bullish + 5 bearish (candle 15M terakhir)
+├── Dashboard 15M                5 bullish + 5 bearish kuat (SAR) & biasa
 ├── Sinyal                       daftar hasil scan yang lolos filter, bisa jadi grafik/pivot
 ├── Analisis
 │   ├── MACD % Top 5
@@ -75,6 +75,7 @@ Binance
 │   ├── Peringkat Tren 7 Hari
 │   ├── Semua Sinyal Kuat
 │   ├── Semua Sinyal 15M
+│   ├── Sinyal Kuat 15M          (SAR 5M/15M/1H searah)
 │   └── Nilai MACD % per Simbol
 ├── Scan                         riwayat pemindaian per candle + tombol Scan Ulang
 ├── Simbol                       master koin, harga terakhir, perubahan 7 hari
@@ -105,9 +106,35 @@ close, dan hanya sekali per candle.
 | **Perubahan (%)** | `(close − open) / open × 100` pada candle pemicu |
 | **ADX** | Kekuatan tren, tanpa arah. Di atas 20 = tren cukup kuat |
 | **Histogram** | MACD − signal. Positif = tekanan beli, negatif = tekanan jual |
+| **Nilai SAR 15M** | Nilai Parabolic SAR pada candle 15M terakhir (kolom opsional) |
+| **SAR 5M / 15M / 1H** | Arah SAR tiap timeframe: `▲ Naik` (SAR di bawah harga) atau `▼ Turun` |
+| **SAR Sejalan** | Aktif bila SAR 5M, 15M, dan 1H semuanya searah sinyal → **Sinyal Kuat 15M** |
 
-Kolom tambahan yang bisa diaktifkan lewat ikon kolom: `+DI`, `−DI`, `MACD`,
-`Simbol`, `Arah`.
+Kolom tambahan yang bisa diaktifkan lewat ikon kolom: `Jenis`, `Nilai SAR 15M`,
+`+DI`, `−DI`, `MACD`, `Simbol`, `Arah`.
+
+### Sinyal Kuat 15M (SAR 5M/15M/1H)
+
+Selain empat syarat sinyal 15M, **Sinyal Kuat 15M** mewajibkan **Parabolic SAR
+pada 5M, 15M, dan 1H menunjuk arah yang sama** dengan sinyal:
+
+- bullish: SAR 5M, 15M, dan 1H ketiganya **naik** (harga di atas SAR);
+- bearish: ketiganya **turun** (harga di bawah SAR).
+
+Dashboard 15M menampilkan dua baris panel: **5 Bullish/Bearish Kuat 15M** di atas,
+lalu **5 Bullish/Bearish 15M** biasa di bawah. Menu **Analisis ▸ Sinyal Kuat 15M**
+berisi daftar lengkapnya, dan pencarian punya filter **SAR 5M/15M/1H Sejalan**.
+
+Karena syaratnya lebih ketat, jumlah sinyal kuat bisa **kurang dari 5** — bahkan
+kosong — pada candle yang arahnya belum kompak. Untuk tiap arah, modul memeriksa
+hingga **24 kandidat teratas** (urut ADX); angka ini diatur lewat *Maks Koin
+Diperiksa SAR* di halaman pengaturan.
+
+Toggle **SAR Sejalan** hanyalah status hasil hitung, bukan saklar. Tidak perlu
+diklik: nilai itu diisi otomatis saat pemindaian. Jika kolom SAR masih kosong
+tepat setelah upgrade, snapshot tersebut dibuat sebelum kode baru aktif — klik
+**Konfigurasi ▸ Pengaturan Binance ▸ Hitung Ulang 15M** (atau tunggu candle
+15M berikutnya).
 
 ### Empat syarat agar koin masuk daftar
 
@@ -285,6 +312,7 @@ Anda buat manual — semuanya sudah tersedia dengan nilai bawaan.
 | Jumlah Koin Dipindai 15M | 200 | Diurut turnover 24 jam |
 | Turnover Minimum 15M (USD) | 3.000.000 | Ambang masuk universe |
 | Umur Sinyal 15M (menit) | 60 | Pengaman bila cron berhenti |
+| Maks Koin Diperiksa SAR | 24 | Kandidat per arah yang dicek SAR 5M/1H-nya untuk Sinyal Kuat 15M |
 
 ### Peringkat Tren 7 Hari
 
@@ -373,7 +401,7 @@ developer/administrator). Cron yang dipause berarti dashboard tidak diperbarui.
 | **GGG / RRR** | Tiga candle harian terakhir hijau semua / merah semua |
 
 Angka indikator disimpan 4 desimal dan sudah diverifikasi sama dengan TradingView
-(lihat `docs/CYTHON.md`).
+(lihat tabel perbandingan di `README.md`).
 
 ---
 
@@ -382,6 +410,7 @@ Angka indikator disimpan 4 desimal dan sudah diverifikasi sama dengan TradingVie
 | Gejala | Sebab yang paling mungkin | Tindakan |
 |---|---|---|
 | Dashboard 15M kosong | Tidak ada koin yang lolos 4 syarat pada candle terakhir | Normal. Tunggu candle berikutnya; bukan error |
+| Kolom SAR kosong / Sinyal Kuat kosong setelah upgrade | Snapshot lama dihitung sebelum kode SAR aktif | Klik **Hitung Ulang 15M** di Pengaturan, atau tunggu candle 15M berikutnya |
 | Koin favorit tidak muncul padahal chart bilang bearish | Candle terakhir hijau, atau ADX di bawah peringkat 5 | Lihat [studi kasus WOO](#studi-kasus-kenapa-woo-tidak-muncul-13-des-2026-0800-wib); naikkan *Jumlah per Arah 15M* |
 | Koin muncul sebagai BULL saat chart turun | DI/histogram sudah berbalik lebih dulu; candle pemicu hijau | Tunggu candle merah; sinyal 15M memang cepat berubah |
 | Parameter `v_binance.fast_top` tidak ada di System Parameters | Odoo tidak menyimpan parameter yang hanya dibaca | Sejak 18.2.10.5.0 semua parameter dibuat otomatis saat instalasi/upgrade. Cukup upgrade modul |
@@ -416,13 +445,13 @@ Baris penting: `v_binance fast <candle>: N simbol, M baris` dan
 
 ## 15. Lampiran: parameter
 
-Seluruh parameter disimpan di Odoo dan **dibuat otomatis** oleh modul. Yang punya
-field bisa diubah di **Konfigurasi ▸ Pengaturan Binance**; selebihnya (mis.
-`strong_lookback`, `strong_entry_tf`) tetap tersemai dan bisa diubah lewat
-**Settings ▸ Technical ▸ System Parameters** oleh administrator. Nilai bawaan
-terlihat langsung di form Pengaturan setelah modul terpasang.
+Seluruh parameter disimpan di Odoo dan **dibuat otomatis** oleh modul. Daftar lengkap
+beserta nilai bawaan ada di [`README.md` ▸ Konfigurasi](README.md#konfigurasi) dan
+[`docs/release-v18.2.10.8.0.md`](docs/release-v18.2.10.8.0.md). Yang tidak tampil di
+form Pengaturan (mis. `strong_lookback`, `strong_entry_tf`) tetap tersemai dan bisa
+diubah lewat **Settings ▸ Technical ▸ System Parameters** oleh administrator.
 
 ---
 
-**Bantuan lebih lanjut:** lihat [`DEPLOYMENT.md`](DEPLOYMENT.md) untuk instalasi dan [`README.md`](README.md) untuk gambaran fitur,
+**Bantuan lebih lanjut:** lihat [`README.md`](README.md) untuk arsitektur dan instalasi,
 atau [`docs/`](docs/) untuk catatan rilis tiap versi.
