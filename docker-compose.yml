@@ -1,0 +1,39 @@
+# Stack produksi v_binance 18.2.10.6.0 (image terkompilasi, tanpa sumber Python).
+#
+#   docker load -i v_binance-18.2.10.6.0.tar.gz
+#   cp .env.example .env && ./scripts/setup.sh && ./scripts/init.sh
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: v_binance:18.2.10.6.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    environment:
+      HOST: db
+      USER: ${DB_USER}
+      PASSWORD: ${DB_PASSWORD}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:
