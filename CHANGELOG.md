@@ -1,5 +1,17 @@
 # Changelog
 
+## Belum dirilis
+
+Dokumentasi hukum; modul dan image tidak berubah.
+
+- **DISCLOSURE.md** ditambahkan: tujuan aplikasi (edukasi dan analisis teknis),
+  pernyataan bukan ajakan berinvestasi, uraian risiko yang menjadi tanggungan
+  pemakai, pelepasan tanggung jawab terhadap pihak ketiga, ganti rugi, tanpa
+  garansi, dan batas yang tidak dapat dilepaskan menurut hukum.
+- **README**: peringatan `[!WARNING]` di awal halaman dan bagian *Penafian*
+  sebelum *Lisensi*, keduanya menautkan `DISCLOSURE.md`.
+- Sisa baris `EOF` di akhir README dihapus.
+
 ## 18.2.10.7.0 — 2025-12-13
 
 Perubahan lisensi dan dokumentasi; modul tidak berubah.

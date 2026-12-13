@@ -1,5 +1,14 @@
 # v_binance — Binance Scanner untuk Odoo 18.2 (rilis terkompilasi)
 
+> [!WARNING]
+> **Bukan ajakan berinvestasi.** Aplikasi ini adalah alat **edukasi dan analisis
+> teknis**, bukan rekomendasi atau nasihat keuangan. Sinyalnya keluaran
+> perhitungan dari harga masa lalu dan bisa salah. Seluruh keputusan dan risiko
+> transaksi berada pada pengguna — termasuk risiko pihak ketiga yang memakai
+> aplikasi ini. Pembuat aplikasi tidak bertanggung jawab atas kerugian apa pun
+> yang timbul dari pemakaian aplikasi. Baca selengkapnya:
+> **[DISCLOSURE.md](DISCLOSURE.md)**.
+
 > Sinyal 15M, sinyal kuat 1D + konfirmasi 4H, dan peringkat tren 7 hari — di dalam Odoo.
 
 Repositori ini adalah **kanal rilis v2**: produk dikirim sebagai **image Docker
@@ -132,6 +141,19 @@ make verify        # hanya __manifest__.py + 19 .so, 0 .pyc
 make health        # container sehat, /web/health 200, modul 'installed'
 ```
 
+## Penafian
+
+Aplikasi ini disediakan untuk **edukasi dan analisis**, bukan sebagai ajakan
+berinvestasi. Tidak ada bagian dari dashboard, sinyal, atau notifikasi yang
+merupakan rekomendasi atau nasihat keuangan.
+
+Pembuat aplikasi tidak bertanggung jawab atas kerugian yang timbul dari
+keputusan pengguna maupun pihak ketiga yang memakai aplikasi ini. Risiko pasar,
+likuidasi, kesalahan konfigurasi, penyalahgunaan kunci API, dan gangguan layanan
+Binance sepenuhnya menjadi tanggung jawab pemakai.
+
+Ketentuan lengkap: **[DISCLOSURE.md](DISCLOSURE.md)**.
+
 ## Lisensi
 
 **Pemakaian pribadi gratis.** Modifikasi, karya turunan, distribusi ulang, dan
@@ -139,4 +161,3 @@ pemakaian komersial memerlukan izin tertulis dari pemilik. Rilis ini berupa
 object code; tidak ada kode sumber yang disertakan.
 
 Ketentuan lengkap: [LICENSE](LICENSE).
-EOF
