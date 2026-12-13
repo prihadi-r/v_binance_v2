@@ -11,10 +11,6 @@
 
 > Sinyal 15M, sinyal kuat 1D + konfirmasi 4H, dan peringkat tren 7 hari — di dalam Odoo.
 
-Repositori ini adalah **kanal rilis v2**: produk dikirim sebagai **image Docker
-terkompilasi**. Seluruh modul Python sudah menjadi ekstensi native (`.so`);
-**tidak ada berkas `.py` modul** di dalam image (hanya `__manifest__.py` yang
-dibaca Odoo sebagai data) dan **tidak ada `.pyc`**.
 
 ![Odoo](https://img.shields.io/badge/Odoo-18.2-714B67?style=for-the-badge&logo=odoo&logoColor=white)
 ![Python](https://img.shields.io/badge/CPython-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
